@@ -7,3 +7,6 @@ __pycache__/
 *.out
 *.synctex.gz
 .DS_Store
+
+# 내부 심사용 작업 문서 (실명 거론, 공개 대상 아님)
+personas/
