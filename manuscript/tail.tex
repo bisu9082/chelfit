@@ -7,7 +7,7 @@
 
 Ten seed papers comparing chelators on a common vector were expanded through their Semantic Scholar citation and reference networks, yielding 681 unique DOIs. Titles and abstracts were screened for two or more distinct chelators from a controlled vocabulary of 28 chelator cores, a measured affinity endpoint, a targeting vector, and comparison language, giving 42 candidate studies of which 38 (90\%) were open access. Full texts were retrieved as structured XML through the Europe PMC REST API.
 
-Affinity tables were read and transcribed by hand; no value was obtained by automated parsing, interpolation or estimation. Each record carries its source DOI, vector, chelator, metal, endpoint, value, standard deviation and a provenance note. Values that a source reproduced from earlier work were identified by their footnotes and excluded as duplicates---three pentixafor studies\cite{Poschenrieder2016a,Poschenrieder2016b,Poschenrieder2017} share one underlying dataset.
+Affinity tables were read and transcribed one value at a time from the source text; none was obtained by automated parsing, interpolation or estimation. Each record carries its source DOI, vector, chelator, metal, endpoint, value, standard deviation and a provenance note. Values that a source reproduced from earlier work were identified by their footnotes and excluded as duplicates---three pentixafor studies\cite{Poschenrieder2016a,Poschenrieder2016b,Poschenrieder2017} share one underlying dataset.
 
 The analysis unit is the \emph{matched set}: one paper, one vector, one metal, one endpoint, with the chelator varying, so that assay, cell line, radioligand and vector are constant. The final dataset is listed in full in Table~S1 and comprises 106 values from ten studies,\cite{Poschenrieder2016a,Poschenrieder2017,Mitran2019,Fischer2025,Weineisen2014,Sinnes2020,Basaco2024a,Basaco2024b,Rinne2019,Rinne2020} of which 95 fall in 32 matched sets spanning five target families (CXCR4, GRPR, PSMA, SSTR, affibody/DARPin), 13 vectors, nine chelators and ten metal states. Endpoints were IC$_{50}$ (71), $K_\text{D}$ (18) and $K_\text{i}$ (6); set sizes ranged from two to eight chelator arms. Values were log$_{10}$-transformed and centred within their matched set.
 
@@ -31,6 +31,10 @@ Validation was leave-one-target-family-out. Random splits are invalid here: matc
 
 Pairwise analyses (Fig.~\ref{fig:4}c,d) were computed on all 95 within-set chelator pairs, with distances taken in the standardised descriptor space. Because the ordering of the two members of a pair is arbitrary, the signed quantities were evaluated on the antisymmetrised pair set---each pair entered twice with the sign of both the label and the descriptor difference reversed---so that chance performance on direction is exactly 0.500 by construction rather than by assumption. The two axes of physical improvement (energy term and solvation) were evaluated as a full $2 \times 2$ on the same 82 rows.
 
+\subsection{Use of generative AI}
+
+The literature collection, the analysis and figure code, and the text of this article were produced with the assistance of a large language model (Claude Opus 5, Anthropic), operated interactively by the authors. The model was directed to search and screen the literature through the Semantic Scholar and Europe PMC programmatic interfaces, to transcribe the affinity values from the retrieved full texts, to implement the descriptor, quantum-chemical and statistical pipelines, to generate the figures, and to draft and revise the manuscript. It performed no step autonomously: each was specified, inspected and accepted or rejected by the authors. Every reported number is reproduced by the deposited code from the deposited data, and every affinity value was checked against its cited source. A stage-by-stage description of how the model was used, including the instructions it was given, is deposited with the archive. The authors have reviewed and edited all output and take full responsibility for the content of this article.
+
 Three pre-specified sanity checks were applied before interpretation---monotonicity of the response against complex charge, correctness of the within-set centring, and consistency between the IC$_{50}$-only subset and the full set. All three passed ($\rho = -0.208$, $p = 0.043$ in the hypothesised direction; maximum absolute within-set mean $1.7\times10^{-16}$; IC$_{50}$-only $\rho = -0.243$).
 
 %%============================================================
@@ -41,12 +45,17 @@ There are no conflicts to declare.
 %%============================================================
 \section*{Data availability}
 %%============================================================
-The data supporting this article are available in full. The matched affinity dataset with per-row DOI provenance, the derived analysis table, the quantum-chemical descriptors and optimised Cartesian geometries of all 32 metal--chelate complexes, the screened candidate pool and the complete analysis pipeline are archived at Zenodo under CC-BY-4.0 (DOI: \texttt{10.5281/zenodo.24211564}), with development history at \url{https://github.com/bisu9082/chelfit}. Every affinity value was transcribed by hand from an open-access full text and carries its source DOI; no value was parsed automatically, interpolated, estimated or generated. Running the pipeline from the deposited files reproduces every number and figure in this article.
+The data supporting this article are available in full. The matched affinity dataset with per-row DOI provenance, the derived analysis table, the quantum-chemical descriptors and optimised Cartesian geometries of all 32 metal--chelate complexes, the screened candidate pool and the complete analysis pipeline are archived at Zenodo under CC-BY-4.0 (DOI: \texttt{10.5281/zenodo.24211564}), with development history at \url{https://github.com/bisu9082/chelfit}. Every affinity value was transcribed from an open-access full text and carries its source DOI; none was parsed automatically, interpolated, estimated or generated. Running the pipeline from the deposited files reproduces every number and figure in this article.
 
 %%============================================================
 \section*{Author contributions}
 %%============================================================
 J.K. and J.Y. contributed equally. J.K.: quantum-chemical calculations, methodology, validation, writing---review and editing. J.Y.: data curation, investigation, validation, writing---review and editing. K.K.: conceptualization, formal analysis, methodology, software, visualization, writing---original draft, supervision. D.L.: conceptualization, interpretation, writing---review and editing, supervision. All authors approved the final manuscript.
+
+%%============================================================
+\section*{Acknowledgements}
+%%============================================================
+During the preparation of this manuscript the authors used Claude Opus 5 (Anthropic) for the purposes of literature collection and transcription, implementation of the analysis and figure-generation code, production of the figures, compilation and verification of the reference list, and drafting and editing of the text. The authors have reviewed and edited the output and take full responsibility for the content of this publication. This research received no external funding.
 
 %%============================================================
 \balance
